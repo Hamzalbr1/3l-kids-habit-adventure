@@ -5,7 +5,7 @@
  */
 'use strict';
 const PREFIX = 'kha-web:';
-const CACHE = 'kha-web:1.0.0-a24efa4f9a';
+const CACHE = 'kha-web:1.0.1-d1dea8b6d1';
 const LEGACY = new RegExp('^$-never');
 const FILES = [
   "./",

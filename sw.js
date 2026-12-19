@@ -5,7 +5,7 @@
  */
 'use strict';
 const PREFIX = 'kha-web:';
-const CACHE = 'kha-web:1.0.1-d1dea8b6d1';
+const CACHE = 'kha-web:1.0.1-0e922e38d2';
 const LEGACY = new RegExp('^$-never');
 const FILES = [
   "./",
@@ -18,7 +18,9 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache (GitHub Pages keeps files up to 10 minutes),
+  // so a new version never stores an older copy of a file.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
